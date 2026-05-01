@@ -1,0 +1,129 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  text-align: center;
+}
+
+.targetRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.targetLabel {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.target {
+  font-size: 4rem;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  color: var(--accent2);
+}
+
+.scoreBadge {
+  padding: 0.75rem 2rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  border-radius: var(--radius);
+  letter-spacing: 0.1em;
+}
+
+.perfect {
+  background: #14532d;
+  color: #4ade80;
+  border: 2px solid #16a34a;
+}
+
+.close {
+  background: #1e3a5f;
+  color: #60a5fa;
+  border: 2px solid #2563eb;
+}
+
+.near {
+  background: #3b2a00;
+  color: #fbbf24;
+  border: 2px solid #d97706;
+}
+
+.miss {
+  background: #3b0000;
+  color: #f87171;
+  border: 2px solid #dc2626;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.expressionLine {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.expressionValue {
+  color: var(--accent2);
+}
+
+.dimLabel {
+  color: var(--text-dim);
+}
+
+.diffLine {
+  font-size: 1rem;
+  color: var(--text-dim);
+}
+
+.error {
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.numbersUsed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: var(--chip-bg);
+  border: 2px solid var(--chip-border);
+  border-radius: var(--radius);
+}
+
+.playAgainBtn {
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  background: var(--accent);
+  color: #fff;
+  margin-top: 0.5rem;
+}
+
+.playAgainBtn:hover {
+  background: #ff6680;
+}

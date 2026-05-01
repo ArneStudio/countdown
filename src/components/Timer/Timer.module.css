@@ -1,0 +1,19 @@
+.timer {
+  font-size: 3.5rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  min-width: 3ch;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+.urgent {
+  color: var(--accent);
+  animation: pulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.12); }
+}

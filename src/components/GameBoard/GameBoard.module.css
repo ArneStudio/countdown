@@ -1,0 +1,96 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.targetWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.targetLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.target {
+  font-size: 4rem;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  color: var(--accent2);
+  text-shadow: 0 0 24px rgba(245, 166, 35, 0.4);
+}
+
+.numbersRow {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: var(--chip-bg);
+  border: 2px solid var(--chip-border);
+  border-radius: var(--radius);
+}
+
+.form {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.input {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  font-size: 1.1rem;
+  font-family: var(--font);
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--chip-border);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--accent2);
+}
+
+.input:disabled {
+  opacity: 0.4;
+}
+
+.submitBtn {
+  padding: 0.85rem 1.5rem;
+  font-size: 1rem;
+  background: var(--accent);
+  color: #fff;
+  letter-spacing: 0.1em;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #ff6680;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}

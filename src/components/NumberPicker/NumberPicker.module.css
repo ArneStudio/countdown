@@ -1,0 +1,114 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.instruction {
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.remaining {
+  color: var(--accent2);
+  font-weight: bold;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent2);
+}
+
+.sectionHint {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.largeCards {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.largeCard {
+  width: 80px;
+  height: 80px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: var(--chip-bg);
+  color: var(--text);
+  border: 2px solid var(--chip-border);
+  border-radius: var(--radius);
+}
+
+.largeCard:hover:not(:disabled) {
+  border-color: var(--accent2);
+  color: var(--accent2);
+}
+
+.drawn {
+  background: #1a3a1a;
+  border-color: #2a6a2a;
+  color: #5aaa5a;
+}
+
+.smallBtn {
+  align-self: flex-start;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  background: var(--chip-bg);
+  color: var(--text);
+  border: 2px solid var(--chip-border);
+}
+
+.smallBtn:hover:not(:disabled) {
+  border-color: var(--accent2);
+  color: var(--accent2);
+}
+
+.chips {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: var(--chip-bg);
+  border: 2px solid var(--chip-border);
+  border-radius: var(--radius);
+}
+
+.chipEmpty {
+  color: var(--text-dim);
+  border-style: dashed;
+  background: transparent;
+}
+
+.startBtn {
+  align-self: center;
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  background: var(--accent);
+  color: #fff;
+  margin-top: 0.5rem;
+}
+
+.startBtn:hover:not(:disabled) {
+  background: #ff6680;
+}

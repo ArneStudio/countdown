@@ -1,0 +1,53 @@
+:root {
+  --bg:       #0d0d1a;
+  --surface:  #161628;
+  --accent:   #e94560;
+  --accent2:  #f5a623;
+  --text:     #eaeaea;
+  --text-dim: #888;
+  --chip-bg:  #1e2a50;
+  --chip-border: #2d3d72;
+  --radius:   10px;
+  --font: 'Courier New', Courier, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+#root {
+  width: 100%;
+  max-width: 680px;
+}
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
