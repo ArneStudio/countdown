@@ -1,14 +1,14 @@
 import { useReducer } from 'react';
-import { SMALL_PILE, drawFromPile, generateTarget } from './gameLogic/pools.js';
+import { SMALL_PILE, drawFromPile } from './gameLogic/pools.js';
+import { generatePuzzle } from './gameLogic/solver.js';
 import { validateExpression } from './gameLogic/validator.js';
 import { scoreResult } from './gameLogic/scorer.js';
+import { tokensToExpr } from './gameLogic/tokens.js';
 import { useGameTimer } from './hooks/useGameTimer.js';
 import NumberPicker from './components/NumberPicker/NumberPicker.jsx';
 import GameBoard from './components/GameBoard/GameBoard.jsx';
 import ResultScreen from './components/ResultScreen/ResultScreen.jsx';
 import styles from './App.module.css';
-
-const TIMER_SECONDS = 30;
 
 const initialState = {
   phase: 'picking',
@@ -16,8 +16,10 @@ const initialState = {
   smallCount: 0,
   numbers: [],
   target: null,
-  expression: '',
-  timeLeft: TIMER_SECONDS,
+  solutionExpr: null,
+  tokens: [],
+  timeLimit: 30,
+  timeLeft: 30,
   timerRunning: false,
   result: null,
 };
@@ -48,19 +50,38 @@ function gameReducer(state, action) {
 
     case 'START_GAME': {
       if (state.largeCount + state.smallCount !== 5) return state;
+      const { target, solutionExpr } = generatePuzzle(state.numbers);
       return {
         ...state,
         phase: 'playing',
-        target: generateTarget(),
-        timerRunning: true,
-        expression: '',
+        target,
+        solutionExpr,
+        timeLeft: state.timeLimit,
+        timerRunning: state.timeLimit !== null,
+        tokens: [],
       };
     }
+
+    case 'SET_TIME_LIMIT': {
+      const t = action.seconds;
+      return { ...state, timeLimit: t, timeLeft: t };
+    }
+
+    case 'APPEND_TOKEN':
+      return { ...state, tokens: [...state.tokens, action.token] };
+
+    case 'DELETE_TOKEN':
+      if (state.tokens.length === 0) return state;
+      return { ...state, tokens: state.tokens.slice(0, -1) };
+
+    case 'CLEAR_TOKENS':
+      return { ...state, tokens: [] };
 
     case 'TICK': {
       const newTime = state.timeLeft - 1;
       if (newTime <= 0) {
-        if (!state.expression.trim()) {
+        const exprStr = tokensToExpr(state.tokens);
+        if (!exprStr) {
           return {
             ...state,
             timeLeft: 0,
@@ -69,10 +90,8 @@ function gameReducer(state, action) {
             result: { score: 0, diff: null, value: null, error: null },
           };
         }
-        const { valid, value, error } = validateExpression(state.expression, state.numbers);
-        const scored = valid
-          ? scoreResult(value, state.target)
-          : { score: 0, diff: null };
+        const { valid, value, error } = validateExpression(exprStr, state.numbers);
+        const scored = valid ? scoreResult(value, state.target) : { score: 0, diff: null };
         return {
           ...state,
           timeLeft: 0,
@@ -84,15 +103,11 @@ function gameReducer(state, action) {
       return { ...state, timeLeft: newTime };
     }
 
-    case 'UPDATE_EXPRESSION':
-      return { ...state, expression: action.payload };
-
     case 'SUBMIT_EXPRESSION': {
-      if (!state.expression.trim()) return state;
-      const { valid, value, error } = validateExpression(state.expression, state.numbers);
-      const scored = valid
-        ? scoreResult(value, state.target)
-        : { score: 0, diff: null };
+      const exprStr = tokensToExpr(state.tokens);
+      if (!exprStr) return state;
+      const { valid, value, error } = validateExpression(exprStr, state.numbers);
+      const scored = valid ? scoreResult(value, state.target) : { score: 0, diff: null };
       return {
         ...state,
         timerRunning: false,

@@ -1,3 +1,4 @@
+import { tokensToDisplay } from '../../gameLogic/tokens.js';
 import styles from './ResultScreen.module.css';
 
 const SCORE_LABELS = {
@@ -8,7 +9,8 @@ const SCORE_LABELS = {
 };
 
 export default function ResultScreen({ state, dispatch }) {
-  const { target, expression, result, numbers } = state;
+  const { target, tokens, result, numbers, solutionExpr } = state;
+  const expression = tokensToDisplay(tokens);
   const { score, diff, value, error } = result ?? {};
   const scoreInfo = SCORE_LABELS[score] ?? SCORE_LABELS[0];
 
@@ -50,6 +52,13 @@ export default function ResultScreen({ state, dispatch }) {
           <p className={styles.expressionLine}>Time ran out with no valid answer.</p>
         )}
       </div>
+
+      {score !== 10 && solutionExpr && (
+        <div className={styles.solutionBox}>
+          <span className={styles.solutionLabel}>The game's solution:</span>
+          <span className={styles.solutionExpr}>{solutionExpr}</span>
+        </div>
+      )}
 
       <div className={styles.numbersUsed}>
         <span className={styles.dimLabel}>Your numbers were:</span>

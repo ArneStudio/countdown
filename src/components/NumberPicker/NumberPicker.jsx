@@ -1,8 +1,10 @@
 import { LARGE_PILE } from '../../gameLogic/pools.js';
 import styles from './NumberPicker.module.css';
 
+const TIME_OPTIONS = [15, 30, 45, 60, null];
+
 export default function NumberPicker({ state, dispatch }) {
-  const { numbers, largeCount, smallCount } = state;
+  const { numbers, largeCount, smallCount, timeLimit } = state;
   const total = largeCount + smallCount;
   const remaining = 5 - total;
 
@@ -62,6 +64,21 @@ export default function NumberPicker({ state, dispatch }) {
           </div>
         </section>
       )}
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Time Limit</h2>
+        <div className={styles.timeOptions}>
+          {TIME_OPTIONS.map(s => (
+            <button
+              key={s ?? 'none'}
+              className={`${styles.timeBtn} ${timeLimit === s ? styles.timeBtnActive : ''}`}
+              onClick={() => dispatch({ type: 'SET_TIME_LIMIT', seconds: s })}
+            >
+              {s === null ? '∞' : `${s}s`}
+            </button>
+          ))}
+        </div>
+      </section>
 
       <button
         className={styles.startBtn}

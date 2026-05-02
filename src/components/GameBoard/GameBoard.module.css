@@ -1,7 +1,7 @@
 .board {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .topRow {
@@ -14,7 +14,7 @@
 .targetWrapper {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 .targetLabel {
@@ -32,65 +32,155 @@
   text-shadow: 0 0 24px rgba(245, 166, 35, 0.4);
 }
 
-.numbersRow {
+/* Expression display */
+.exprDisplay {
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--chip-border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+}
+
+.exprText {
+  font-size: 1.3rem;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.placeholder {
+  font-size: 1rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* Number buttons */
+.numberButtons {
   display: flex;
   gap: 0.6rem;
   flex-wrap: wrap;
 }
 
-.chip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  font-size: 1.3rem;
+.numBtn {
+  width: 72px;
+  height: 72px;
+  font-size: 1.4rem;
   font-weight: bold;
   background: var(--chip-bg);
-  border: 2px solid var(--chip-border);
-  border-radius: var(--radius);
-}
-
-.form {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.input {
-  flex: 1;
-  padding: 0.85rem 1rem;
-  font-size: 1.1rem;
-  font-family: var(--font);
-  background: var(--surface);
   color: var(--text);
   border: 2px solid var(--chip-border);
   border-radius: var(--radius);
-  outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.15s, color 0.15s, opacity 0.15s, transform 0.1s;
 }
 
-.input:focus {
+.numBtn:hover:not(:disabled) {
   border-color: var(--accent2);
+  color: var(--accent2);
 }
 
-.input:disabled {
-  opacity: 0.4;
+.numBtnUsed {
+  opacity: 0.3;
+  text-decoration: line-through;
 }
 
+/* Operator + utility buttons row */
+.opButtons {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.opBtn {
+  width: 64px;
+  height: 56px;
+  font-size: 1.5rem;
+  background: #1e1e3a;
+  color: var(--text);
+  border: 2px solid #2d3060;
+  border-radius: var(--radius);
+}
+
+.opBtn:hover:not(:disabled) {
+  border-color: #5a5fff;
+  color: #9999ff;
+}
+
+.deleteBtn {
+  padding: 0 1.1rem;
+  height: 56px;
+  font-size: 1.3rem;
+  background: #2a1a1a;
+  color: #ff8888;
+  border: 2px solid #5a2a2a;
+  border-radius: var(--radius);
+}
+
+.deleteBtn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.clearBtn {
+  padding: 0 1.1rem;
+  height: 56px;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  background: #1a1a1a;
+  color: var(--text-dim);
+  border: 2px solid #333;
+  border-radius: var(--radius);
+}
+
+.clearBtn:hover:not(:disabled) {
+  border-color: #888;
+  color: var(--text);
+}
+
+/* Submit */
 .submitBtn {
-  padding: 0.85rem 1.5rem;
-  font-size: 1rem;
+  align-self: flex-start;
+  padding: 0.9rem 2.5rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
   background: var(--accent);
   color: #fff;
-  letter-spacing: 0.1em;
 }
 
 .submitBtn:hover:not(:disabled) {
   background: #ff6680;
 }
 
-.hint {
-  font-size: 0.8rem;
+/* Sum section */
+.sumSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sumToggle {
+  align-self: flex-start;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  background: transparent;
   color: var(--text-dim);
-  line-height: 1.5;
+  border: 1px solid #333;
+  border-radius: var(--radius);
+  letter-spacing: 0.05em;
+}
+
+.sumToggle:hover {
+  color: var(--text);
+  border-color: #666;
+}
+
+.sumBox {
+  padding: 0.75rem 1.25rem;
+  background: #0d1f0d;
+  border: 2px solid #1a4a1a;
+  border-radius: var(--radius);
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #4ade80;
+  letter-spacing: 0.1em;
 }

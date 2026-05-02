@@ -88,6 +88,31 @@
   color: var(--accent);
 }
 
+.solutionBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  background: #0d1a2a;
+  border: 2px solid #1a3a5a;
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.solutionLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #5a9fd4;
+}
+
+.solutionExpr {
+  font-size: 1.2rem;
+  color: #90cdf4;
+  word-break: break-word;
+}
+
 .numbersUsed {
   display: flex;
   flex-direction: column;
