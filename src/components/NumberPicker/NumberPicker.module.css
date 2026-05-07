@@ -7,11 +7,12 @@
 .instruction {
   font-size: 1.1rem;
   color: var(--text);
+  letter-spacing: 0.05em;
 }
 
 .remaining {
-  color: var(--accent2);
-  font-weight: bold;
+  color: var(--tile);
+  font-weight: 700;
 }
 
 .section {
@@ -21,10 +22,10 @@
 }
 
 .sectionTitle {
-  font-size: 1rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--accent2);
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  letter-spacing: 0.25em;
+  color: var(--orange);
 }
 
 .sectionHint {
@@ -38,40 +39,51 @@
   flex-wrap: wrap;
 }
 
+/* The iconic yellow Countdown tile */
 .largeCard {
   width: 80px;
   height: 80px;
-  font-size: 1.3rem;
-  font-weight: bold;
-  background: var(--chip-bg);
-  color: var(--text);
-  border: 2px solid var(--chip-border);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font);
+  background: linear-gradient(160deg, var(--tile-hi), var(--tile));
+  color: var(--tile-text);
+  border: 2px solid var(--tile-shadow);
   border-radius: var(--radius);
+  box-shadow: 0 5px 0 var(--tile-shadow);
 }
 
 .largeCard:hover:not(:disabled) {
-  border-color: var(--accent2);
-  color: var(--accent2);
+  background: linear-gradient(160deg, #fff176, var(--tile-hi));
+}
+
+.largeCard:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--tile-shadow);
 }
 
 .drawn {
-  background: #1a3a1a;
-  border-color: #2a6a2a;
-  color: #5aaa5a;
+  background: #1a2a0a;
+  border-color: #3a5a1a;
+  color: #6aaa3a;
+  box-shadow: none;
 }
 
 .smallBtn {
   align-self: flex-start;
   padding: 0.8rem 1.5rem;
   font-size: 1rem;
-  background: var(--chip-bg);
+  font-family: var(--font);
+  letter-spacing: 0.1em;
+  background: var(--surface);
   color: var(--text);
-  border: 2px solid var(--chip-border);
+  border: 2px solid #2244aa;
+  box-shadow: 0 3px 0 #0a1a5a;
 }
 
 .smallBtn:hover:not(:disabled) {
-  border-color: var(--accent2);
-  color: var(--accent2);
+  background: #0f2888;
+  border-color: var(--tile);
+  color: var(--tile);
 }
 
 .chips {
@@ -86,55 +98,70 @@
   justify-content: center;
   width: 64px;
   height: 64px;
-  font-size: 1.3rem;
-  font-weight: bold;
-  background: var(--chip-bg);
-  border: 2px solid var(--chip-border);
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-family: var(--font);
+  background: linear-gradient(160deg, var(--tile-hi), var(--tile));
+  color: var(--tile-text);
+  border: 2px solid var(--tile-shadow);
   border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--tile-shadow);
 }
 
 .chipEmpty {
-  color: var(--text-dim);
-  border-style: dashed;
   background: transparent;
+  border: 2px dashed #2244aa;
+  color: var(--text-dim);
+  box-shadow: none;
 }
 
 .timeOptions {
   display: flex;
   gap: 0.6rem;
+  flex-wrap: wrap;
 }
 
 .timeBtn {
   width: 64px;
   height: 48px;
   font-size: 1rem;
-  background: var(--chip-bg);
+  font-family: var(--font);
+  letter-spacing: 0.05em;
+  background: var(--surface);
   color: var(--text-dim);
-  border: 2px solid var(--chip-border);
+  border: 2px solid #2244aa;
   border-radius: var(--radius);
 }
 
 .timeBtn:hover {
-  border-color: var(--accent2);
-  color: var(--accent2);
+  border-color: var(--tile);
+  color: var(--tile);
 }
 
 .timeBtnActive {
-  border-color: var(--accent2);
-  color: var(--accent2);
-  background: #1e2a00;
+  border-color: var(--tile);
+  color: var(--tile-text);
+  background: var(--tile);
+  font-weight: 700;
 }
 
 .startBtn {
   align-self: center;
   padding: 1rem 3rem;
-  font-size: 1.2rem;
-  letter-spacing: 0.15em;
-  background: var(--accent);
+  font-size: 1.3rem;
+  font-family: var(--font);
+  letter-spacing: 0.2em;
+  background: linear-gradient(to bottom, var(--orange), var(--orange-dark));
   color: #fff;
+  border: 2px solid #7a3000;
+  box-shadow: 0 5px 0 #7a3000;
   margin-top: 0.5rem;
 }
 
 .startBtn:hover:not(:disabled) {
-  background: #ff6680;
+  background: linear-gradient(to bottom, #ff7020, var(--orange));
+}
+
+.startBtn:active:not(:disabled) {
+  box-shadow: 0 2px 0 #7a3000;
 }

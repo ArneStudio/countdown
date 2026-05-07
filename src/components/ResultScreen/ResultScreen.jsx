@@ -1,18 +1,25 @@
+import { useMemo } from 'react';
 import { tokensToDisplay } from '../../gameLogic/tokens.js';
+import { findBestSolution } from '../../gameLogic/solver.js';
 import styles from './ResultScreen.module.css';
 
 const SCORE_LABELS = {
-  10: { label: 'Perfect!', className: 'perfect' },
-  7:  { label: 'Close!',   className: 'close' },
-  5:  { label: 'Near!',    className: 'near' },
-  0:  { label: 'No score', className: 'miss' },
+  10: { label: 'Perfect!',  className: 'perfect' },
+  7:  { label: 'Close!',    className: 'close' },
+  5:  { label: 'Near!',     className: 'near' },
+  0:  { label: 'No score',  className: 'miss' },
 };
 
 export default function ResultScreen({ state, dispatch }) {
-  const { target, tokens, result, numbers, solutionExpr } = state;
+  const { target, tokens, result, numbers } = state;
   const expression = tokensToDisplay(tokens);
   const { score, diff, value, error } = result ?? {};
   const scoreInfo = SCORE_LABELS[score] ?? SCORE_LABELS[0];
+
+  const solution = useMemo(() => {
+    if (score === 10) return null;
+    return findBestSolution(numbers, target);
+  }, [numbers, target, score]);
 
   return (
     <div className={styles.screen}>
@@ -53,10 +60,14 @@ export default function ResultScreen({ state, dispatch }) {
         )}
       </div>
 
-      {score !== 10 && solutionExpr && (
+      {solution && (
         <div className={styles.solutionBox}>
-          <span className={styles.solutionLabel}>The game's solution:</span>
-          <span className={styles.solutionExpr}>{solutionExpr}</span>
+          <span className={styles.solutionLabel}>
+            {solution.diff === 0 ? 'A solution:' : `Closest possible (off by ${solution.diff}):`}
+          </span>
+          <span className={styles.solutionExpr}>
+            {solution.expr} = {solution.value}
+          </span>
         </div>
       )}
 

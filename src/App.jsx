@@ -1,6 +1,5 @@
 import { useReducer } from 'react';
-import { SMALL_PILE, drawFromPile } from './gameLogic/pools.js';
-import { generatePuzzle } from './gameLogic/solver.js';
+import { SMALL_PILE, drawFromPile, generateTarget } from './gameLogic/pools.js';
 import { validateExpression } from './gameLogic/validator.js';
 import { scoreResult } from './gameLogic/scorer.js';
 import { tokensToExpr } from './gameLogic/tokens.js';
@@ -16,7 +15,6 @@ const initialState = {
   smallCount: 0,
   numbers: [],
   target: null,
-  solutionExpr: null,
   tokens: [],
   timeLimit: 30,
   timeLeft: 30,
@@ -50,12 +48,10 @@ function gameReducer(state, action) {
 
     case 'START_GAME': {
       if (state.largeCount + state.smallCount !== 5) return state;
-      const { target, solutionExpr } = generatePuzzle(state.numbers);
       return {
         ...state,
         phase: 'playing',
-        target,
-        solutionExpr,
+        target: generateTarget(),
         timeLeft: state.timeLimit,
         timerRunning: state.timeLimit !== null,
         tokens: [],

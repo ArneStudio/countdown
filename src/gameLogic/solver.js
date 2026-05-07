@@ -106,6 +106,17 @@ function randomExpr(numbers) {
   return a.value >= b.value ? a : b;
 }
 
+export function findBestSolution(drawnNumbers, target) {
+  const nodes = drawnNumbers.map(n => ({
+    value: n.value,
+    expr: String(n.value),
+    prec: Infinity,
+  }));
+  const best = { found: null };
+  search(nodes, target, best);
+  return best.found;
+}
+
 // Generates a puzzle by building a random valid expression from the drawn numbers.
 // Returns { target, solutionExpr } — guaranteed to have a solution.
 export function generatePuzzle(drawnNumbers) {

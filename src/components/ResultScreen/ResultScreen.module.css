@@ -1,7 +1,7 @@
 .screen {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.75rem;
   align-items: center;
   text-align: center;
 }
@@ -9,53 +9,60 @@
 .targetRow {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.3rem;
 }
 
 .targetLabel {
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
   color: var(--text-dim);
 }
 
 .target {
+  font-family: var(--font-title);
   font-size: 4rem;
-  font-weight: bold;
   letter-spacing: 0.2em;
-  color: var(--accent2);
+  color: #ffffff;
+  background: #030d2e;
+  border: 3px solid #1a3a8a;
+  border-radius: var(--radius);
+  padding: 0.1rem 1rem;
+  box-shadow: inset 0 0 15px rgba(0, 10, 60, 0.6);
+  display: inline-block;
 }
 
 .scoreBadge {
   padding: 0.75rem 2rem;
-  font-size: 1.4rem;
-  font-weight: bold;
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
   border-radius: var(--radius);
-  letter-spacing: 0.1em;
 }
 
 .perfect {
-  background: #14532d;
-  color: #4ade80;
-  border: 2px solid #16a34a;
+  background: #083d1a;
+  color: #22ee66;
+  border: 2px solid #00aa44;
+  box-shadow: 0 0 16px rgba(0, 200, 80, 0.3);
 }
 
 .close {
-  background: #1e3a5f;
-  color: #60a5fa;
-  border: 2px solid #2563eb;
+  background: #0d1f4a;
+  color: var(--tile);
+  border: 2px solid #2244aa;
 }
 
 .near {
-  background: #3b2a00;
-  color: #fbbf24;
-  border: 2px solid #d97706;
+  background: #2a1a00;
+  color: #ffaa33;
+  border: 2px solid #aa6600;
 }
 
 .miss {
-  background: #3b0000;
-  color: #f87171;
-  border: 2px solid #dc2626;
+  background: #2a0000;
+  color: #ff5555;
+  border: 2px solid #880000;
 }
 
 .details {
@@ -63,6 +70,7 @@
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
+  font-family: var(--font);
 }
 
 .expressionLine {
@@ -71,7 +79,8 @@
 }
 
 .expressionValue {
-  color: var(--accent2);
+  color: var(--tile);
+  font-weight: 700;
 }
 
 .dimLabel {
@@ -85,7 +94,7 @@
 
 .error {
   font-size: 0.9rem;
-  color: var(--accent);
+  color: #ff7777;
 }
 
 .solutionBox {
@@ -94,22 +103,25 @@
   gap: 0.4rem;
   width: 100%;
   padding: 0.9rem 1.2rem;
-  background: #0d1a2a;
-  border: 2px solid #1a3a5a;
+  background: #030d2e;
+  border: 2px solid #1a3a8a;
   border-radius: var(--radius);
   text-align: left;
+  box-shadow: 0 0 12px rgba(50, 100, 255, 0.15);
 }
 
 .solutionLabel {
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #5a9fd4;
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
 }
 
 .solutionExpr {
-  font-size: 1.2rem;
-  color: #90cdf4;
+  font-family: var(--font);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--tile);
   word-break: break-word;
 }
 
@@ -134,21 +146,31 @@
   width: 56px;
   height: 56px;
   font-size: 1.2rem;
-  font-weight: bold;
-  background: var(--chip-bg);
-  border: 2px solid var(--chip-border);
+  font-weight: 700;
+  font-family: var(--font);
+  background: linear-gradient(160deg, var(--tile-hi), var(--tile));
+  color: var(--tile-text);
+  border: 2px solid var(--tile-shadow);
   border-radius: var(--radius);
+  box-shadow: 0 3px 0 var(--tile-shadow);
 }
 
 .playAgainBtn {
   padding: 1rem 3rem;
-  font-size: 1.2rem;
-  letter-spacing: 0.15em;
-  background: var(--accent);
+  font-size: 1.3rem;
+  font-family: var(--font);
+  letter-spacing: 0.2em;
+  background: linear-gradient(to bottom, var(--orange), var(--orange-dark));
   color: #fff;
+  border: 2px solid #7a3000;
+  box-shadow: 0 4px 0 #7a3000;
   margin-top: 0.5rem;
 }
 
 .playAgainBtn:hover {
-  background: #ff6680;
+  background: linear-gradient(to bottom, #ff7020, var(--orange));
+}
+
+.playAgainBtn:active {
+  box-shadow: 0 1px 0 #7a3000;
 }

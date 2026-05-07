@@ -1,14 +1,19 @@
 :root {
-  --bg:       #0d0d1a;
-  --surface:  #161628;
-  --accent:   #e94560;
-  --accent2:  #f5a623;
-  --text:     #eaeaea;
-  --text-dim: #888;
-  --chip-bg:  #1e2a50;
-  --chip-border: #2d3d72;
-  --radius:   10px;
-  --font: 'Courier New', Courier, monospace;
+  --bg:          #04154a;
+  --surface:     #081d6e;
+  --tile:        #f5c800;
+  --tile-hi:     #ffe55a;
+  --tile-shadow: #8a6e00;
+  --tile-text:   #1a1000;
+  --orange:      #e85d04;
+  --orange-dark: #b84800;
+  --text:        #ffffff;
+  --text-dim:    #7a9fd4;
+  --red:         #ff2200;
+  --green:       #00cc55;
+  --radius:      4px;
+  --font:        'Oswald', 'Arial Narrow', Arial, sans-serif;
+  --font-title:  'Bebas Neue', 'Arial Black', Arial, sans-serif;
 }
 
 *, *::before, *::after {
@@ -40,11 +45,11 @@ button {
   cursor: pointer;
   border: none;
   border-radius: var(--radius);
-  transition: opacity 0.15s, transform 0.1s;
+  transition: opacity 0.1s, transform 0.08s, box-shadow 0.08s;
 }
 
 button:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: translateY(2px);
 }
 
 button:disabled {

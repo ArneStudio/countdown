@@ -14,7 +14,7 @@ const OPS = [
 ];
 
 export default function GameBoard({ state, dispatch }) {
-  const { numbers, target, tokens, timeLeft } = state;
+  const { numbers, target, tokens, timeLeft, timeLimit } = state;
   const [showSum, setShowSum] = useState(false);
 
   const expired = timeLeft === 0;
@@ -38,7 +38,7 @@ export default function GameBoard({ state, dispatch }) {
           <span className={styles.targetLabel}>Target</span>
           <span className={styles.target}>{target}</span>
         </div>
-        <Timer timeLeft={timeLeft} />
+        <Timer timeLeft={timeLeft} timeLimit={timeLimit} />
       </div>
 
       <div className={styles.exprDisplay}>
